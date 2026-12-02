@@ -6,16 +6,16 @@
 
 | | |
 |---|---|
-| **Ticket** | [#0002 — Export CLIP to ONNX + int8 quantize](./docs/wayfinder/tickets/0002-export-clip-to-onnx.md) |
-| **Module** | `src/model/export_onnx.py`, `src/model/quantize.py`, `src/model/inference.py`, `src/model/preprocess.py` |
+| **Ticket** | [#0003 — Build index + search](./docs/wayfinder/tickets/0003-build-index-search.md) |
+| **Module** | `src/indexer/` + `src/search/` + `src/model/export_text_onnx.py` |
 | **Status** | ✅ Complete |
-| **Goal** | Export CLIP vision encoder to ONNX, quantize to int8, run inference with ONNX Runtime |
+| **Goal** | Index a folder of photos, search by natural language, return ranked results |
 
 ## Next
 
 | Ticket | Module | Status |
 |---|---|---|
-| 0003 — Build index + search | `src/indexer/` + `src/search/` | ⏳ Queued |
+| 0004 — Face detection with ONNX | `src/faces/` | ⏳ Queued |
 
 ## Upcoming (in order)
 

@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 
-from preprocess import preprocess_image
+from src.model.preprocess import preprocess_image
 
 
 _DEFAULT_MODEL = Path("models/clip_vision_int8.onnx")

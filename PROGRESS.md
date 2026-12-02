@@ -107,3 +107,49 @@ ONNX int8 vs PyTorch reference:
 ### Homelab deployment
 Copy to homelab: models/clip_vision_int8.onnx (84 MB) + models/visual_projection.npy (1.6 MB).
 Install only: onnxruntime, numpy, Pillow. No PyTorch.
+
+## 0003 — Build index + semantic search
+
+**Status:** ✅ Complete
+
+### What it does
+Indexes a folder of photos and lets you search them by natural language.
+
+### Files created
+- `src/model/export_text_onnx.py` — Export text encoder + quantize (255 MB -> 65 MB)
+- `models/tokenizer/tokenizer.json` — CLIP tokenizer (3.6 MB, no transformers needed on target)
+- `src/search/text_encoder.py` — Tokenize + ONNX inference for text queries
+- `src/indexer/store.py` — Vector store (numpy + json, no FAISS)
+- `src/indexer/index.py` — Scan folder -> embed photos -> persist index
+- `src/search/search.py` — Query -> text encoder -> search store -> ranked results
+
+### Performance
+
+| Step | Time |
+|---|---|
+| Index 1 photo (CPU) | ~75 ms |
+| Text encoding (query) | ~30 ms |
+| Search across 8 photos | <1 ms |
+
+### Quality check (synthetic test)
+
+Query "beach" -> beach.jpg #1 (23.1%)
+Query "forest nature green" -> forest.jpg #1 (24.2%)
+
+Correct ranking for synthetic images. Real photos will have wider score variance.
+
+### Tokenizer independence
+The CLIP tokenizer is saved as a standalone `tokenizer.json` file (3.6 MB). The homelab only needs `tokenizers` (Rust-based, lightweight) instead of full `transformers`.
+
+### How to use
+
+```bash
+# Index a folder
+python -m src.indexer.index --folder ~/Photos
+
+# Search
+python -m src.search.search --query "dog on a beach"
+
+# Resume (skip already indexed)
+python -m src.indexer.index --folder ~/Photos --resume
+```

@@ -19,10 +19,11 @@ A **lightweight, self-hosted AI plugin** that adds semantic search and face labe
 
 - [0001 — Hello, Embedding](./tickets/0001-hello-embedding.md): CLIP ViT-B/32 vision encoder is 768-d. Visual_projection (768→512) is needed for correct cross-modal search. Was missed in 0001, caught in 0002.
 - [0002 — Export CLIP to ONNX + int8 quantize](./tickets/0002-export-clip-to-onnx.md): Vision encoder exported to ONNX (334 MB fp32 → 84 MB int8, 4× compression). Inference uses ONNX Runtime (no PyTorch). Projection + L2 norm in numpy post-processing.
+- [0003 — Build index + semantic search](./tickets/0003-build-index-search.md): Full indexing pipeline + search CLI. Text encoder exported to ONNX (255 MB → 65 MB). Tokenizer saved as standalone JSON. Simple numpy-based vector store.
 
 ## Frontier (open tickets, unblocked)
 
-- [0003 — Build index + semantic search](./tickets/0003-build-index-search.md): Index a folder of photos (ONNX-based), search with text queries, return ranked results.
+- [0004 — Face detection with lightweight ONNX model](./tickets/0004-face-detection-lightweight.md): Detect faces using a small ONNX model.
 - [0003 — Build index + semantic search](./tickets/0003-build-index-search.md): Index a folder of photos (ONNX-based), search with text queries, return ranked results.
 - [0004 — Face detection with lightweight ONNX model](./tickets/0004-face-detection-lightweight.md): Detect faces using a small ONNX model.
 - [0005 — Immich integration](./tickets/0005-immich-integration.md): Poll Immich API for new photos, auto-index them.
