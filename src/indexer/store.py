@@ -19,7 +19,6 @@ store.py
 
 import json
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 
@@ -91,9 +90,7 @@ class EmbeddingStore:
         json_path = load_path.with_suffix(".json")
 
         if not npy_path.is_file() or not json_path.is_file():
-            raise FileNotFoundError(
-                f"Index not found. Run src/indexer/index.py first."
-            )
+            raise FileNotFoundError("Index not found. Run src/indexer/index.py first.")
 
         store = cls()
         store.embeddings = np.load(str(npy_path))
@@ -121,16 +118,19 @@ if __name__ == "__main__":
     query = np.random.randn(512).astype(np.float32)
     query = query / np.linalg.norm(query)
     results = store.search(query, k=3)
-    print(f"Top-3 results:")
+    print("Top-3 results:")
     for path, score in results:
         print(f"  {path}: {score:.4f}")
 
     # Save and reload
     store.save("models/test_index")
     store2 = EmbeddingStore.load("models/test_index")
-    print(f"Reloaded {store2.size()} embeddings: {'OK' if store2.size() == 10 else 'FAIL'}")
+    print(
+        f"Reloaded {store2.size()} embeddings: {'OK' if store2.size() == 10 else 'FAIL'}"
+    )
 
     # Cleanup
     import os
+
     os.remove("models/test_index.npy")
     os.remove("models/test_index.json")

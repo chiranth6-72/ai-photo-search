@@ -28,7 +28,6 @@ import onnxruntime as ort
 
 from src.model.preprocess import preprocess_image
 
-
 _DEFAULT_MODEL = Path("models/clip_vision_int8.onnx")
 _DEFAULT_PROJ = Path("models/visual_projection.npy")
 
@@ -46,17 +45,13 @@ def load_projection_weights(path: str) -> np.ndarray:
     return np.load(path)
 
 
-def run_encoder(
-    session: ort.InferenceSession, pixel_values: np.ndarray
-) -> np.ndarray:
+def run_encoder(session: ort.InferenceSession, pixel_values: np.ndarray) -> np.ndarray:
     """Run the vision encoder → returns pooler_output (1, 768)."""
     input_name = session.get_inputs()[0].name
     return session.run(None, {input_name: pixel_values})[0]
 
 
-def apply_projection(
-    pooler_output: np.ndarray, proj_weights: np.ndarray
-) -> np.ndarray:
+def apply_projection(pooler_output: np.ndarray, proj_weights: np.ndarray) -> np.ndarray:
     """
     Project 768-d pooler_output → 512-d shared embedding space,
     then L2-normalize to unit length.
@@ -107,6 +102,7 @@ def compare_with_pytorch(
     processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
 
     from PIL import Image
+
     image = Image.open(image_path).convert("RGB")
     inputs = processor(images=image, return_tensors="pt")
 
@@ -129,11 +125,11 @@ def compare_with_pytorch(
     print(f"  Max element diff:   {max_diff:.8f}")
     print(f"  Embedding dim:      {len(onnx_emb)}")
     if cos_sim > 0.999:
-        print(f"  [OK] ONNX matches PyTorch (quality preserved)")
+        print("  [OK] ONNX matches PyTorch (quality preserved)")
     elif cos_sim > 0.99:
-        print(f"  [~] Minor difference (acceptable for quantized model)")
+        print("  [~] Minor difference (acceptable for quantized model)")
     else:
-        print(f"  [!] Significant difference — check the export")
+        print("  [!] Significant difference — check the export")
 
 
 def print_embedding_info(embedding: np.ndarray, label: str = "") -> None:
@@ -156,22 +152,25 @@ def print_embedding_info(embedding: np.ndarray, label: str = "") -> None:
 
 # ── Entry point ─────────────────────────────────────────────────
 
+
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Run CLIP ONNX inference on an image"
-    )
+    parser = argparse.ArgumentParser(description="Run CLIP ONNX inference on an image")
     parser.add_argument("--image", "-i", type=str, required=True)
     parser.add_argument("--model", type=str, default=str(_DEFAULT_MODEL))
     parser.add_argument("--projection", type=str, default=str(_DEFAULT_PROJ))
     parser.add_argument(
-        "--compare", action="store_true",
+        "--compare",
+        action="store_true",
         help="Compare with PyTorch (needs torch + transformers)",
     )
     args = parser.parse_args()
 
     # Validate files
-    for name, path in [("Image", args.image), ("Model", args.model),
-                        ("Projection", args.projection)]:
+    for name, path in [
+        ("Image", args.image),
+        ("Model", args.model),
+        ("Projection", args.projection),
+    ]:
         if not Path(path).is_file():
             print(f"[!] {name} not found: {path}")
             return

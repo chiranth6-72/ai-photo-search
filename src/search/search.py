@@ -14,11 +14,8 @@ import argparse
 import time
 from pathlib import Path
 
-import numpy as np
-
 from src.indexer.store import EmbeddingStore
 from src.search.text_encoder import TextEncoder
-
 
 _DEFAULT_INDEX = "models/index"
 
@@ -39,7 +36,7 @@ def search(
     print(f"[*] Index contains {store.size()} photos")
 
     # Encode the query
-    print(f"[*] Encoding query: \"{query}\"")
+    print(f'[*] Encoding query: "{query}"')
     enc = TextEncoder()
     t0 = time.time()
     query_emb = enc.encode(query)
@@ -47,7 +44,7 @@ def search(
     print(f"    Text encoding: {(t1 - t0) * 1000:.0f} ms")
 
     # Search
-    print(f"[*] Searching ...")
+    print("[*] Searching ...")
     t0 = time.time()
     results = store.search(query_emb, k=k)
     t1 = time.time()
@@ -70,7 +67,7 @@ def print_results(results: list[tuple[str, float]], k: int = 10) -> None:
         sim_pct = score * 100
         bar_len = int(score * 30)
         bar = "#" * bar_len + "." * (30 - bar_len)
-        print(f"  {i+1:2d}.  {name:{max_path_len}}  {bar}  {sim_pct:.1f}%")
+        print(f"  {i + 1:2d}.  {name:{max_path_len}}  {bar}  {sim_pct:.1f}%")
 
     print(f"{line}\n")
 
@@ -79,14 +76,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Search indexed photos by natural language"
     )
-    parser.add_argument("--query", "-q", type=str, required=True,
-                        help="Search query (e.g., 'dog on a beach')")
-    parser.add_argument("--index", "-i", type=str, default=_DEFAULT_INDEX,
-                        help="Index path (without extension)")
-    parser.add_argument("--k", type=int, default=10,
-                        help="Number of results to return")
-    parser.add_argument("--show", "-s", action="store_true",
-                        help="Display results immediately (no TUI)")
+    parser.add_argument(
+        "--query",
+        "-q",
+        type=str,
+        required=True,
+        help="Search query (e.g., 'dog on a beach')",
+    )
+    parser.add_argument(
+        "--index",
+        "-i",
+        type=str,
+        default=_DEFAULT_INDEX,
+        help="Index path (without extension)",
+    )
+    parser.add_argument("--k", type=int, default=10, help="Number of results to return")
+    parser.add_argument(
+        "--show", "-s", action="store_true", help="Display results immediately (no TUI)"
+    )
     args = parser.parse_args()
 
     results = search(

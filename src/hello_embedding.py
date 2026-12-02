@@ -30,7 +30,6 @@ import torch
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
-
 # ── Model loading (cached after first download) ──────────────────
 # We use the "base" variant (ViT-B/32) which has 63M params.
 # That's ~340MB on disk. Later tickets will explore lighter models
@@ -106,7 +105,7 @@ def print_embedding_info(embedding: torch.Tensor) -> None:
 
     sep = "-" * 60
     print(f"\n{sep}")
-    print(f"Embedding vector")
+    print("Embedding vector")
     print(f"{sep}")
     print(f"  Dimensions:   {dim}")
     print(f"  L2 norm:      {norm:.6f}  (should be ~ 1.0 after normalization)")
@@ -117,6 +116,7 @@ def print_embedding_info(embedding: torch.Tensor) -> None:
 
 
 # ── CLI entry point ──────────────────────────────────────────────
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(

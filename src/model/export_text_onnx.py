@@ -18,12 +18,10 @@ export_text_onnx.py
 
 from pathlib import Path
 
-import numpy as np
 import onnx
 import torch
-import torch.nn as nn
+from torch import nn
 from transformers import CLIPModel, CLIPProcessor
-
 
 _MODEL_NAME = "openai/clip-vit-base-patch32"
 _OUT_DIR = Path("models")
@@ -37,6 +35,7 @@ class CLIPTEXTEncoderWrapper(nn.Module):
             attention_mask (1, 77)   int32
     Output: embedding      (1, 512)  float32  (L2-normalized)
     """
+
     def __init__(self, model: CLIPModel):
         super().__init__()
         self.text_model = model.text_model
@@ -85,10 +84,10 @@ def export_text(model: CLIPModel) -> Path:
 
 def quantize(fp32_path: Path) -> Path:
     """Quantize fp32 → int8."""
-    from onnxruntime.quantization import quantize_dynamic, QuantType
+    from onnxruntime.quantization import QuantType, quantize_dynamic
 
     int8_path = fp32_path.with_name("clip_text_int8.onnx")
-    print(f"[*] Quantizing ...")
+    print("[*] Quantizing ...")
     quantize_dynamic(
         model_input=str(fp32_path),
         model_output=str(int8_path),
@@ -97,8 +96,10 @@ def quantize(fp32_path: Path) -> Path:
 
     size_mb = int8_path.stat().st_size / 1_000_000
     in_size = fp32_path.stat().st_size / 1_000_000
-    print(f"[OK] Quantized -> {int8_path}  ({size_mb:.0f} MB, "
-          f"{in_size / size_mb:.1f}x compression)")
+    print(
+        f"[OK] Quantized -> {int8_path}  ({size_mb:.0f} MB, "
+        f"{in_size / size_mb:.1f}x compression)"
+    )
     return int8_path
 
 
@@ -114,7 +115,9 @@ def main() -> None:
     int8_path = quantize(fp32_path)
 
     print("[*] Done. Text encoder ready for search.")
-    print(f"    Use: models/clip_text_int8.onnx ({int8_path.stat().st_size / 1_000_000:.0f} MB)")
+    print(
+        f"    Use: models/clip_text_int8.onnx ({int8_path.stat().st_size / 1_000_000:.0f} MB)"
+    )
 
 
 if __name__ == "__main__":

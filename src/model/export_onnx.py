@@ -19,9 +19,8 @@ from pathlib import Path
 import numpy as np
 import onnx
 import torch
-import torch.nn as nn
+from torch import nn
 from transformers import CLIPModel, CLIPProcessor
-
 
 _MODEL_NAME = "openai/clip-vit-base-patch32"
 _OUT_DIR = Path("models")
@@ -33,6 +32,7 @@ class CLIPVisionEncoderRaw(nn.Module):
     Input:  pixel_values  (1, 3, 224, 224)  float32
     Output: pooler_output (1, 768)           float32
     """
+
     def __init__(self, model: CLIPModel):
         super().__init__()
         self.vision_model = model.vision_model
@@ -77,8 +77,10 @@ def export_vision(model: CLIPModel, device: str) -> tuple[Path, Path]:
     # shape: (512, 768) — this is the weight matrix without bias
     weights_path = _OUT_DIR / "visual_projection.npy"
     np.save(str(weights_path), proj_weights)
-    print(f"[OK] Projection weights -> {weights_path}  "
-          f"({list(proj_weights.shape)}, {proj_weights.nbytes / 1_000_000:.0f} MB)")
+    print(
+        f"[OK] Projection weights -> {weights_path}  "
+        f"({list(proj_weights.shape)}, {proj_weights.nbytes / 1_000_000:.0f} MB)"
+    )
 
     return onnx_path, weights_path
 

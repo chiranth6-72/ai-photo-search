@@ -19,7 +19,6 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
-
 _DEFAULT_TEXT_MODEL = Path("models/clip_text_int8.onnx")
 _DEFAULT_TOKENIZER = Path("models/tokenizer/tokenizer.json")
 _MAX_LENGTH = 77  # CLIP's max sequence length
@@ -98,7 +97,7 @@ class TextEncoder:
 if __name__ == "__main__":
     enc = TextEncoder()
     emb = enc.encode("dog on a beach")
-    print(f"Query: dog on a beach")
+    print("Query: dog on a beach")
     print(f"Embedding: shape={emb.shape}, norm={np.linalg.norm(emb):.6f}")
     print(f"First 5: {emb[:5].tolist()}")
 

@@ -17,9 +17,7 @@ quantize.py
 import argparse
 from pathlib import Path
 
-import numpy as np
-from onnxruntime.quantization import quantize_dynamic, QuantType
-
+from onnxruntime.quantization import QuantType, quantize_dynamic
 
 _DEFAULT_IN = Path("models/clip_vision_fp32.onnx")
 _DEFAULT_OUT = Path("models/clip_vision_int8.onnx")
@@ -39,7 +37,7 @@ def quantize_model(input_path: Path, output_path: Path) -> None:
     """
     print(f"[*] Input:  {input_path}  ({input_path.stat().st_size / 1_000_000:.0f} MB)")
     print(f"[*] Output: {output_path}")
-    print(f"[*] Quantizing weights: fp32 -> int8 ...")
+    print("[*] Quantizing weights: fp32 -> int8 ...")
 
     quantize_dynamic(
         model_input=str(input_path),
@@ -68,9 +66,7 @@ def verify_model(path: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Quantize ONNX model from fp32 → int8"
-    )
+    parser = argparse.ArgumentParser(description="Quantize ONNX model from fp32 → int8")
     parser.add_argument("--model", type=str, default=str(_DEFAULT_IN))
     parser.add_argument("--output", type=str, default=str(_DEFAULT_OUT))
     args = parser.parse_args()

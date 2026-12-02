@@ -20,7 +20,6 @@ preprocess.py
 import numpy as np
 from PIL import Image
 
-
 # CLIP's normalization constants (ImageNet stats, same as HuggingFace processor)
 _MEAN = np.array([0.481, 0.456, 0.406], dtype=np.float32)
 _STD = np.array([0.268, 0.274, 0.282], dtype=np.float32)

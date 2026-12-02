@@ -16,8 +16,7 @@ import time
 from pathlib import Path
 
 from src.indexer.store import EmbeddingStore
-from src.model.inference import load_model, load_projection_weights, full_pipeline
-
+from src.model.inference import full_pipeline, load_model, load_projection_weights
 
 # Supported image extensions
 _IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff", ".tif"}
@@ -99,34 +98,46 @@ def index_photos(
             store.add(str(photo_path), embedding)
 
             if (i + 1) % 10 == 0 or i == 0:
-                print(f"    [{i+1}/{len(to_index)}] {photo_path.name}  "
-                      f"({elapsed * 1000:.0f} ms)")
+                print(
+                    f"    [{i + 1}/{len(to_index)}] {photo_path.name}  "
+                    f"({elapsed * 1000:.0f} ms)"
+                )
 
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  intentional — skip corrupt images
             print(f"    [!] Skipping {photo_path.name}: {e}")
 
     # Save
     t_elapsed = time.time() - t_start
     store.save(output_path)
-    print(f"[*] Indexed {len(to_index)} photos in {t_elapsed:.1f}s "
-          f"({t_elapsed / len(to_index) * 1000:.0f} ms/photo avg)")
+    print(
+        f"[*] Indexed {len(to_index)} photos in {t_elapsed:.1f}s "
+        f"({t_elapsed / len(to_index) * 1000:.0f} ms/photo avg)"
+    )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Index a folder of photos for semantic search"
     )
-    parser.add_argument("--folder", "-f", type=str, required=True,
-                        help="Folder containing photos")
-    parser.add_argument("--output", "-o", type=str,
-                        default=str(_DEFAULT_OUTPUT),
-                        help="Output index path (without extension)")
-    parser.add_argument("--model", type=str,
-                        default="models/clip_vision_int8.onnx")
-    parser.add_argument("--projection", type=str,
-                        default="models/visual_projection.npy")
-    parser.add_argument("--resume", action="store_true",
-                        help="Skip already-indexed photos (loads existing index)")
+    parser.add_argument(
+        "--folder", "-f", type=str, required=True, help="Folder containing photos"
+    )
+    parser.add_argument(
+        "--output",
+        "-o",
+        type=str,
+        default=str(_DEFAULT_OUTPUT),
+        help="Output index path (without extension)",
+    )
+    parser.add_argument("--model", type=str, default="models/clip_vision_int8.onnx")
+    parser.add_argument(
+        "--projection", type=str, default="models/visual_projection.npy"
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Skip already-indexed photos (loads existing index)",
+    )
     args = parser.parse_args()
 
     index_photos(
