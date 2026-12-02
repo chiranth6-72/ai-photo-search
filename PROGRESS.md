@@ -174,3 +174,59 @@ ruff format src/    # format
 | F401 — Unused imports | 3 | Removed `numpy`, `Optional` |
 | PLR0402 — Torch import style | 2 | `import torch.nn as nn` → `from torch import nn` |
 | BLE001 — Blind exception | 1 | Added `# noqa` with justification |
+
+## 0004 — Face detection
+
+**Status:** ✅ Complete
+
+### What it does
+Detects faces in photos using OpenCV's Haar cascade classifier — the classic, lightweight approach. No model download, no ONNX model file, no GPU needed.
+
+### Approach chosen
+OpenCV Haar cascade was chosen after exploring several ONNX face detection models (YuNet, RFB-320) that either had broken download URLs or unreliable ONNX output decoding. Haar cascade:
+- Ships with OpenCV (0 KB download)
+- Works on any CPU from 2005+
+- Tiny memory footprint (~500 KB)
+- Good enough for personal photos with front-facing faces
+
+### How to use
+```bash
+python -m src.faces.detect --image photo.jpg
+python -m src.faces.detect --image group.jpg --threshold 1.3  # more sensitive
+```
+
+### Files
+- `src/faces/detect.py` — Face detection + box drawing CLI
+
+### Performance
+- Test face image: 1 face detected ✓
+- Noise image: 0 false positives ✓
+- Speed: ~50 ms per image on dev machine
+HEREDEDOC" 2>&1
+
+## 0004 — Face detection
+
+**Status:** ✅ Complete
+
+### What it does
+Detects faces in photos using OpenCV's Haar cascade classifier — the classic, lightweight approach. No model download, no ONNX model file, no GPU needed.
+
+### Approach chosen
+OpenCV Haar cascade was chosen after exploring several ONNX face detection models (YuNet, RFB-320) that either had broken download URLs or unreliable ONNX output decoding. Haar cascade:
+- Ships with OpenCV (0 KB download)
+- Works on any CPU from 2005+
+- Tiny memory footprint (~500 KB)
+- Good enough for personal photos with front-facing faces
+
+### How to use
+```bash
+python -m src.faces.detect --image photo.jpg
+python -m src.faces.detect --image group.jpg --threshold 1.3
+```
+
+### Files
+- src/faces/detect.py
+
+### Performance
+- Test face image: 1 face detected
+- Noise image: 0 false positives

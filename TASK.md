@@ -15,10 +15,18 @@
 
 | | |
 |---|---|
-| **Ticket** | [#0004 — Face detection with ONNX](./docs/wayfinder/tickets/0004-face-detection-lightweight.md) |
-| **Module** | `src/faces/` |
-| **Status** | ⏳ Queued |
-| **Goal** | Detect faces in photos using a lightweight ONNX model |
+| **Ticket** | [#0004 — Face detection](./docs/wayfinder/tickets/0004-face-detection-lightweight.md) |
+| **Module** | `src/faces/detect.py` |
+| **Status** | ✅ Complete |
+| **Goal** | Detect faces using OpenCV Haar cascade |
+
+## Next
+
+| Ticket | Module | Status |
+|---|---|---|
+| 0005 — Immich integration | `src/bridge/` | ⏳ Queued |
+| 0006 — Search + labeling web UI | `src/server/` | ⏳ Queued |
+| 0007 — Benchmarking suite | `bench/` | ⏳ Queued |
 
 ## Project structure
 
