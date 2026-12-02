@@ -230,3 +230,31 @@ python -m src.faces.detect --image group.jpg --threshold 1.3
 ### Performance
 - Test face image: 1 face detected
 - Noise image: 0 false positives
+
+## 0005 — Immich integration + Docker/Podman
+
+**Status:** ✅ Complete
+
+### What it does
+Connects the AI pipeline to a running Immich server. Polls for new photos, auto-indexes them.
+
+### Files created
+- src/bridge/immich.py — Immich API client (list assets, download, auth)
+- src/bridge/watcher.py — Background poller + indexer
+- scripts/download_models.py — One-step model downloader
+- Dockerfile — Multi-stage build (export models, slim runtime)
+- docker-compose.yml — Compose config with volume for index
+- .dockerignore — Keeps Docker builds lean
+
+### How to use
+```bash
+# One-shot index from CLI
+python -m src.bridge.watcher --url https://immich.local --api-key xxx --one-shot
+
+# Continuous watch
+python -m src.bridge.watcher --url https://immich.local --api-key xxx --interval 300
+
+# Docker
+docker build -t ai-photo-search .
+docker compose up -d
+```

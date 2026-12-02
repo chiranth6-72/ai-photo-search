@@ -20,11 +20,13 @@ A **lightweight, self-hosted AI plugin** that adds semantic search and face labe
 - [0001 — Hello, Embedding](./tickets/0001-hello-embedding.md): CLIP ViT-B/32 vision encoder is 768-d. Visual_projection (768→512) is needed for correct cross-modal search. Was missed in 0001, caught in 0002.
 - [0002 — Export CLIP to ONNX + int8 quantize](./tickets/0002-export-clip-to-onnx.md): Vision encoder exported to ONNX (334 MB fp32 → 84 MB int8, 4× compression). Inference uses ONNX Runtime (no PyTorch). Projection + L2 norm in numpy post-processing.
 - [0003 — Build index + semantic search](./tickets/0003-build-index-search.md): Full indexing pipeline + search CLI. Text encoder exported to ONNX (255 MB → 65 MB). Tokenizer saved as standalone JSON. Simple numpy-based vector store.
-- [0004 — Face detection](./tickets/0004-face-detection-lightweight.md): OpenCV Haar cascade. Chosen after exploring ONNX models (YuNet, RFB-320) which had broken downloads or unreliable ONNX decoding. Simpler, works on any CPU, zero download.
+- [0004 — Face detection](./tickets/0004-face-detection-lightweight.md): OpenCV Haar cascade.
+- [0005 — Immich integration + Docker](./tickets/0005-immich-integration.md): Immich API client + watcher + multi-stage Dockerfile + docker-compose + deployment guide.
 
 ## Frontier (open tickets, unblocked)
 
-- [0005 — Immich integration](./tickets/0005-immich-integration.md): Poll Immich API for new photos, auto-index them.
+- [0006 — Search + labeling web UI](./tickets/0006-search-web-ui.md): Minimal web UI.
+- [0007 — Benchmarking suite](./tickets/0007-benchmarking-suite.md): Measure speed, memory, search quality.
 - [0006 — Search + labeling web UI](./tickets/0006-search-web-ui.md): Minimal web UI.
 - [0007 — Benchmarking suite](./tickets/0007-benchmarking-suite.md): Measure speed, memory, search quality.
 - [0003 — Build index + semantic search](./tickets/0003-build-index-search.md): Index a folder of photos (ONNX-based), search with text queries, return ranked results.
