@@ -26,6 +26,11 @@ test_photo.jpg
 test_*.jpg
 sample_photos/
 
+# Test & output images
+detected_*.jpg
+sample_photos/
+test_*.jpg
+
 # OS junk
 .DS_Store
 Thumbs.db
