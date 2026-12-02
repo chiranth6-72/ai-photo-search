@@ -1,0 +1,41 @@
+services:
+  ai-photo-search:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-photo-search
+    restart: unless-stopped
+
+    # Mount a persistent volume for the index
+    volumes:
+      - ai_photo_index:/app/models
+
+    # Environment — configure your Immich server
+    environment:
+      # Option A: API key (recommended)
+      IMMICH_SERVER_URL: "https://immich.your-server.com"
+      IMMICH_API_KEY: "your-immich-api-key"
+
+      # Option B: Email + password (fallback)
+      # IMMICH_EMAIL: "user@example.com"
+      # IMMICH_PASSWORD: "your-password"
+
+      # Poll every 5 minutes
+      WATCH_INTERVAL: "300"
+
+    # Run once on start, then poll
+    command: >
+      --url ${IMMICH_SERVER_URL}
+      --api-key ${IMMICH_API_KEY}
+      --output models/immich_index
+      --interval 300
+
+    # Healthcheck
+    healthcheck:
+      test: ["CMD", "python", "-c", "import onnxruntime; print('OK')"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  ai_photo_index:

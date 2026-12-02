@@ -1,8 +1,8 @@
 ---
 type: task
-status: open
+status: closed
 labels: wayfinder:task
-blocked-by: 0003
+resolved: 2025-12-02
 ---
 
 ## Question

@@ -90,15 +90,94 @@ ai-photo-search/
 
 ---
 
-## Tech decisions so far
+## Docker / Podman Deployment
 
-*(These will harden into ADRs as decisions are made.)*
+### Build the image
 
-| Decision | Status | Rationale |
-|---|---|---|
-| Python for ML pipeline | Likely | Ecosystem for ONNX, transformers, torch |
-| ONNX Runtime for inference | Exploring | Lighter than PyTorch at inference |
-| MobileCLIP for semantic search | Candidate | 6M params vs CLIP's 63M — true lightweight |
+```bash
+docker build -t ai-photo-search .
+```
+
+This uses a **multi-stage build**:
+1. A builder stage installs PyTorch and exports CLIP → ONNX models
+2. A runtime stage copies only the ONNX files (~150 MB) + lightweight deps
+
+The final image contains only ONNX Runtime, numpy, Pillow, and OpenCV — no PyTorch, no CUDA.
+
+### Run with Docker Compose
+
+```bash
+# 1. Copy and edit the compose file
+cp docker-compose.yml docker-compose.override.yml
+# Edit docker-compose.override.yml with your Immich server URL and API key
+
+# 2. Build and start
+podman-compose up -d
+# or
+docker compose up -d
+```
+
+### Run with Podman directly
+
+```bash
+podman run -d \
+  --name ai-photo-search \
+  --restart unless-stopped \
+  -v ai_photo_index:/app/models \
+  -e IMMICH_SERVER_URL=https://immich.your-server.com \
+  -e IMMICH_API_KEY=your-api-key \
+  ai-photo-search \
+  --url https://immich.your-server.com \
+  --api-key your-api-key \
+  --output models/immich_index \
+  --interval 300
+```
+
+### Environment variables
+
+| Variable | Description |
+|---|---|
+| `IMMICH_SERVER_URL` | Immich server URL (e.g., `https://immich.local`) |
+| `IMMICH_API_KEY` | Immich API key (recommended) |
+| `IMMICH_EMAIL` | Immich login email (fallback) |
+| `IMMICH_PASSWORD` | Immich password (fallback) |
+
+### Run without Immich (index a folder directly)
+
+```bash
+# On the host (not in container)
+python -m src.indexer.index --folder ~/Photos
+python -m src.search.search --query "dog on a beach"
+```
+
+---
+
+## Actual project structure
+
+```
+src/
+├── hello_embedding.py    # Ticket 0001: PyTorch CLIP (dev/learning)
+├── model/
+│   ├── export_onnx.py    # Export vision encoder → ONNX
+│   ├── export_text_onnx.py # Export text encoder → ONNX
+│   ├── quantize.py       # fp32 → int8 quantization
+│   ├── preprocess.py     # PIL+numpy image preprocessing
+│   └── inference.py      # ONNX Runtime inference pipeline
+├── indexer/
+│   ├── store.py          # Vector store (numpy+json)
+│   └── index.py          # Folder scanner + indexer
+├── search/
+│   ├── text_encoder.py   # Tokenizer + text ONNX inference
+│   └── search.py         # Query → search → results CLI
+├── faces/
+│   └── detect.py         # OpenCV Haar cascade face detection
+└── bridge/
+    ├── immich.py         # Immich API client
+    └── watcher.py        # Poll Immich + auto-index
+models/                     # Tracked: tokenizer.json, visual_projection.npy
+                            # Untracked (generated): *.onnx, index.*
+docs/wayfinder/             # Project map & decision tickets
+```
 
 ---
 
@@ -106,5 +185,4 @@ ai-photo-search/
 
 - [Immich](https://github.com/immich-app/immich) — Self-hosted photo management
 - [CLIP](https://arxiv.org/abs/2103.00020) — Learning Transferable Visual Models From Natural Language Supervision
-- [MobileCLIP](https://arxiv.org/abs/2311.17049) — Efficient vision-language models for on-device use
-- [ArcFace](https://arxiv.org/abs/1801.07698) — Additive Angular Margin Loss for Deep Face Recognition
+- [ONNX Runtime](https://onnxruntime.ai/) — Cross-platform inference engine

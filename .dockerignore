@@ -1,0 +1,26 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Project files not needed in Docker build
+TASK.md
+PROGRESS.md
+docs/
+models/*.onnx
+models/*.npy
+models/index.*
+models/tokenizer/
+test_photo.jpg
+test_face.jpg
+detected_*.jpg
+
+# Build artifacts
+.env
