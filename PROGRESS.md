@@ -1,0 +1,68 @@
+# Progress — ai-photo-search
+
+> Log of what was built, what was learned, and what was decided. Updated after each module.
+
+---
+
+## 0001 — Hello, Embedding
+
+**Status:** ✅ Complete  
+
+### What it does
+One script that loads a CLIP model, runs a photo through it, and prints the embedding vector.
+
+### Why it exists
+First piece of working code. Establishes the toolchain (Python env, model loading, transforms, inference). Unblocks everything else.
+
+### What was learned
+- CLIP ViT-B/32 produces **768-dimensional** embeddings (not 512 as commonly assumed)
+- HuggingFace `transformers` handles image preprocessing (resize to 224×224, normalize with ImageNet stats)
+- `CLIPModel.vision_model.pooler_output` gives the [CLS] token embedding
+- L2 normalization produces unit vectors (norm = 1.0) — makes cosine similarity trivial
+- First download is ~340MB (cached after that)
+- Windows terminal can't print Unicode box-drawing chars → use ASCII
+
+### Output (test_photo.jpg)
+```
+Dimensions:   768
+L2 norm:      1.000000
+Min value:    -0.319375
+Max value:    0.164648
+First 10 dims: [0.0315, -0.0553, -0.0015, -0.0176, ...]
+```
+
+### Files created
+- `src/hello_embedding.py` — the script (~150 lines, fully documented)
+- `requirements.txt` — Python dependencies
+- `test_photo.jpg` — synthetic test image (deletable)
+
+---
+
+## Architecture Redraw — low-resource target
+
+**Trigger:** Target machine is an old homelab server (basic CPU, low RAM, no GPU).
+
+The original plan used PyTorch for inference. Redrawn to use **ONNX Runtime + int8 quantization** for the production path. PyTorch is kept as a dev-only learning tool.
+
+### Quality vs resource trade-offs
+
+| Optimization | Size savings | Quality impact | Verdict |
+|---|---|---|---|
+| fp32 → int8 quantization | 340 MB → 85 MB (4×) | < 1% accuracy loss | **Free lunch — always do this** |
+| CLIP ViT-B/32 → MobileCLIP | 85 MB → 11 MB (8×) | ~15% accuracy drop | **Only if memory is truly constrained** |
+| Full-precision → half-precision | Same size, faster CPU | None (modern CPUs only) | **Depends on CPU** |
+
+**Decision:** Start with CLIP ViT-B/32 quantized to int8. Only explore smaller architectures if the homelab can't handle 85 MB model + ~120 MB RAM.
+
+### New ticket order
+
+1. 0002 — Export CLIP to ONNX + int8 quantize (← current)
+2. 0003 — Build index + semantic search
+3. 0004 — Face detection with lightweight ONNX model
+4. 0005 — Immich integration
+5. 0006 — Search + labeling web UI
+6. 0007 — Benchmarking suite (parallel, any time)
+
+---
+
+*(Next entries added as modules are built.)*

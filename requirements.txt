@@ -1,0 +1,19 @@
+# ai-photo-search — Python dependencies
+# Install: pip install -r requirements.txt
+
+# Core ML
+torch>=2.0
+torchvision>=0.15
+
+# HuggingFace transformers (for CLIP model)
+transformers>=4.35
+
+# Image handling
+Pillow>=10.0
+
+# Vector search (later tickets)
+# numpy
+# scikit-learn  (for cosine similarity)
+
+# ONNX Runtime (for lightweight inference — future)
+# onnxruntime

@@ -1,0 +1,30 @@
+# Virtual environment
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Large model files (exported separately; user generates them)
+models/*.onnx
+models/*.onnx.data
+*.onnx
+*.onnx.data
+
+# Test images
+test_photo.jpg
+test_*.jpg
+sample_photos/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
