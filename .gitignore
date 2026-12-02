@@ -14,8 +14,12 @@ models/*.onnx.data
 *.onnx
 *.onnx.data
 
-# But track small projection weights
-!models/*.npy
+# Track projection weights (small, infrequently changing)
+!models/visual_projection.npy
+
+# Index files (generated per-folder, not tracked)
+models/index.*
+models/test_*
 
 # Test images
 test_photo.jpg
