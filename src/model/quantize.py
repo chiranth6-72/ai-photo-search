@@ -39,21 +39,20 @@ def quantize_model(input_path: Path, output_path: Path) -> None:
     """
     print(f"[*] Input:  {input_path}  ({input_path.stat().st_size / 1_000_000:.0f} MB)")
     print(f"[*] Output: {output_path}")
-    print(f"[*] Quantizing weights: fp32 → int8 ...")
+    print(f"[*] Quantizing weights: fp32 -> int8 ...")
 
     quantize_dynamic(
         model_input=str(input_path),
         model_output=str(output_path),
-        weight_type=QuantType.QInt8,   # quantize weights to int8
-        activation_type=QuantType.QUInt8,  # keep activations in original type
+        weight_type=QuantType.QInt8,
     )
 
     out_size_mb = output_path.stat().st_size / 1_000_000
     in_size_mb = input_path.stat().st_size / 1_000_000
     ratio = in_size_mb / out_size_mb
 
-    print(f"[✓] Quantized → {output_path}  ({out_size_mb:.0f} MB)")
-    print(f"[✓] Compression ratio: {ratio:.1f}×")
+    print(f"[OK] Quantized -> {output_path}  ({out_size_mb:.0f} MB)")
+    print(f"[OK] Compression ratio: {ratio:.1f}x")
 
 
 def verify_model(path: Path) -> None:

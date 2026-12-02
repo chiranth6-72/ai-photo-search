@@ -1,7 +1,8 @@
 ---
 type: task
-status: open
+status: closed
 labels: wayfinder:task
+resolved: 2025-12-02
 ---
 
 ## Question

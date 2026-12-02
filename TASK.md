@@ -7,9 +7,15 @@
 | | |
 |---|---|
 | **Ticket** | [#0002 — Export CLIP to ONNX + int8 quantize](./docs/wayfinder/tickets/0002-export-clip-to-onnx.md) |
-| **Module** | `src/model/export_onnx.py`, `src/model/quantize.py`, `src/model/inference.py` |
-| **Status** | 🔴 Not started |
+| **Module** | `src/model/export_onnx.py`, `src/model/quantize.py`, `src/model/inference.py`, `src/model/preprocess.py` |
+| **Status** | ✅ Complete |
 | **Goal** | Export CLIP vision encoder to ONNX, quantize to int8, run inference with ONNX Runtime |
+
+## Next
+
+| Ticket | Module | Status |
+|---|---|---|
+| 0003 — Build index + search | `src/indexer/` + `src/search/` | ⏳ Queued |
 
 ## Upcoming (in order)
 
