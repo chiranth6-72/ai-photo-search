@@ -21,12 +21,22 @@ A **lightweight, self-hosted AI plugin** that adds semantic search and face labe
 - [0002 — Export CLIP to ONNX + int8 quantize](./tickets/0002-export-clip-to-onnx.md): Vision encoder exported to ONNX (334 MB fp32 → 84 MB int8, 4× compression). Inference uses ONNX Runtime (no PyTorch). Projection + L2 norm in numpy post-processing.
 - [0003 — Build index + semantic search](./tickets/0003-build-index-search.md): Full indexing pipeline + search CLI. Text encoder exported to ONNX (255 MB → 65 MB). Tokenizer saved as standalone JSON. Simple numpy-based vector store.
 - [0004 — Face detection](./tickets/0004-face-detection-lightweight.md): OpenCV Haar cascade.
-- [0005 — Immich integration + Docker](./tickets/0005-immich-integration.md): Immich API client + watcher + multi-stage Dockerfile + docker-compose + deployment guide.
+- [0005 — Immich integration + Docker](./tickets/0005-immich-integration.md): Immich API client + watcher + Dockerfile + deployment guide.
+- [0006 — Search web UI](./tickets/0006-search-web-ui.md): FastAPI web UI with search, photo serving, dark mode.
 
-## Frontier (open tickets, unblocked)
+## Frontier (open tickets)
 
-- [0006 — Search + labeling web UI](./tickets/0006-search-web-ui.md): Minimal web UI.
 - [0007 — Benchmarking suite](./tickets/0007-benchmarking-suite.md): Measure speed, memory, search quality.
+
+## MVP wireframe complete
+
+Tickets 0001–0006 form the MVP wireframe. The project can:
+- Index photos from a folder → semantic search
+- Index photos from Immich → semantic search
+- Detect faces in photos
+- Run as a Docker/Podman container
+
+Roadmap beyond the MVP: face labeling workflow, benchmarking suite, performance optimizations.
 - [0006 — Search + labeling web UI](./tickets/0006-search-web-ui.md): Minimal web UI.
 - [0007 — Benchmarking suite](./tickets/0007-benchmarking-suite.md): Measure speed, memory, search quality.
 - [0003 — Build index + semantic search](./tickets/0003-build-index-search.md): Index a folder of photos (ONNX-based), search with text queries, return ranked results.
