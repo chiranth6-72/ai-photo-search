@@ -153,3 +153,24 @@ python -m src.search.search --query "dog on a beach"
 # Resume (skip already indexed)
 python -m src.indexer.index --folder ~/Photos --resume
 ```
+
+## Lint & format — ruff
+
+**Status:** ✅ Applied to all src/
+
+Ruff is now the project's linter + formatter + import sorter. Run at the end of each ticket.
+
+```bash
+ruff check src/     # lint
+ruff format src/    # format
+```
+
+### Changes applied
+
+| Rule | Count | Fix |
+|---|---|---|
+| I001 — Import sorting | 10 files | Sorted: stdlib → third-party → local |
+| F541 — f-string without placeholders | 7 | `f"..."` → `"..."` |
+| F401 — Unused imports | 3 | Removed `numpy`, `Optional` |
+| PLR0402 — Torch import style | 2 | `import torch.nn as nn` → `from torch import nn` |
+| BLE001 — Blind exception | 1 | Added `# noqa` with justification |

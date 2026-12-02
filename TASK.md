@@ -6,16 +6,37 @@
 
 | | |
 |---|---|
-| **Ticket** | [#0003 — Build index + search](./docs/wayfinder/tickets/0003-build-index-search.md) |
-| **Module** | `src/indexer/` + `src/search/` + `src/model/export_text_onnx.py` |
-| **Status** | ✅ Complete |
-| **Goal** | Index a folder of photos, search by natural language, return ranked results |
+| **Ticket** | Post-ticket workflow | |
+| **Lint check** | ✅ `ruff check src/` | all clean |
+| **Format** | ✅ `ruff format src/` | 10 files reformatted |
+| **Status** | ✅ Ready for next ticket |
 
-## Next
+## Current
 
-| Ticket | Module | Status |
-|---|---|---|
-| 0004 — Face detection with ONNX | `src/faces/` | ⏳ Queued |
+| | |
+|---|---|
+| **Ticket** | [#0004 — Face detection with ONNX](./docs/wayfinder/tickets/0004-face-detection-lightweight.md) |
+| **Module** | `src/faces/` |
+| **Status** | ⏳ Queued |
+| **Goal** | Detect faces in photos using a lightweight ONNX model |
+
+## Project structure
+
+```
+ai-photo-search/
+├── src/
+│   ├── hello_embedding.py   ← Ticket 0001 (dev learning)
+│   ├── model/               ← ONNX models + inference
+│   ├── indexer/             ← Index + store
+│   ├── search/              ← Query + search
+│   └── faces/               ← (up next)
+├── bench/                   ← (future: Ticket 0007)
+├── models/                  ← Weights + tokenizer
+├── ruff.toml                ← linter config
+├── TASK.md
+├── PROGRESS.md
+└── README.md
+```
 
 ## Upcoming (in order)
 
