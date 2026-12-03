@@ -31,6 +31,9 @@ detected_*.jpg
 sample_photos/
 test_*.jpg
 
+# Benchmark results
+bench/results_*.json
+
 # OS junk
 .DS_Store
 Thumbs.db
